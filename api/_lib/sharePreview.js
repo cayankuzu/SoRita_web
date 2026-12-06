@@ -137,7 +137,7 @@ async function fetchDbPreview({ listId, placeId, userId }) {
 export async function resolveSharePreview(requestUrl) {
   const url = new URL(requestUrl);
   const params = url.searchParams;
-  const rawKind = params.get('kind') || '';
+  const rawKind = params.get('kind') || params.get('k') || '';
   const listId = sanitizeUuid(params.get('listId')) || sanitizeText(params.get('listId'), 64);
   const placeId = sanitizeUuid(params.get('placeId')) || sanitizeText(params.get('placeId'), 64);
   const userId = sanitizeUuid(params.get('userId')) || sanitizeText(params.get('userId'), 64);
@@ -145,7 +145,7 @@ export async function resolveSharePreview(requestUrl) {
   const kind =
     rawKind === 'user' || (userId && !listId)
       ? 'user'
-      : placeId
+      : rawKind === 'place' || placeId
         ? 'place'
         : 'list';
 
