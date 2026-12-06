@@ -1,4 +1,5 @@
 {
+  "cleanUrls": false,
   "redirects": [
     {
       "source": "/SoRita_web/(.*)",
@@ -9,6 +10,42 @@
       "source": "/SoRita_web",
       "destination": "/",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/lists/:listId",
+      "destination": "/api/share?kind=list&listId=:listId"
+    },
+    {
+      "source": "/lists",
+      "destination": "/api/share?kind=list"
+    },
+    {
+      "source": "/lists/",
+      "destination": "/api/share?kind=list"
+    },
+    {
+      "source": "/users/:userId",
+      "destination": "/api/share?kind=user&userId=:userId"
+    },
+    {
+      "source": "/users",
+      "destination": "/api/share?kind=user"
+    },
+    {
+      "source": "/users/",
+      "destination": "/api/share?kind=user"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
     }
   ]
 }
